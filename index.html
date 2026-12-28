@@ -82,6 +82,89 @@ section>.wrap>h2::after{content:"";display:block;width:56px;height:4px;border-ra
 .project-contribution ul{margin:0;padding-left:16px;font-size:13.5px}
 .project-tech{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
 .project-tech span{padding:5px 9px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--muted);font-size:12.5px}
+.ai-project{grid-column:span 2}
+.ai-project-header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:start}
+.project-status{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--accent);font-size:12.5px;white-space:nowrap}
+.project-status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 15%,transparent)}
+.project-action{margin-top:20px}
+.project-action button{border:0;cursor:pointer}
+
+.ai-dialog{width:min(1120px,calc(100% - 32px));max-height:calc(100vh - 32px);padding:0;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);box-shadow:0 28px 80px rgba(0,0,0,.32)}
+.ai-dialog::backdrop{background:rgba(13,29,31,.72);backdrop-filter:blur(8px)}
+.ai-dialog[open]{animation:dialog-in .22s ease-out}
+@keyframes dialog-in{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+.dialog-shell{max-height:calc(100vh - 32px);overflow:auto}
+.dialog-head{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;gap:24px;align-items:flex-start;padding:24px 28px 20px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(12px)}
+.dialog-head h2{font-size:clamp(28px,5vw,44px);letter-spacing:-.025em}
+.dialog-kicker{margin:0 0 7px;color:var(--accent);font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.08em}
+.dialog-close{width:38px;height:38px;flex:0 0 auto;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}
+.dialog-close:hover{border-color:var(--accent);color:var(--accent)}
+.dialog-body{padding:28px}
+.dialog-overview{display:grid;grid-template-columns:1.4fr .6fr;gap:18px;margin-bottom:28px}
+.dialog-lead,.technical-facts,.showcase-panel{border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.dialog-lead{padding:22px}
+.dialog-lead p{margin:0;color:var(--muted);line-height:1.75}
+.technical-facts{display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:1px;overflow:hidden;padding:0}
+.technical-facts div{padding:16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.technical-facts div:nth-child(even){border-right:0}
+.technical-facts b,.technical-facts span{display:block}
+.technical-facts b{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.technical-facts span{margin-top:4px;font:500 14px ui-monospace,Menlo,Consolas,monospace}
+.showcase-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:34px 0 16px}
+.showcase-heading h3{font-size:24px}
+.showcase-heading p{margin:0;color:var(--muted);font-size:14px}
+.module-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.showcase-panel{padding:20px}
+.module-number{display:inline-grid;width:34px;height:34px;place-items:center;margin-bottom:14px;border:1px solid var(--line);border-radius:9px;color:var(--accent);background:var(--surface);font:500 12px ui-monospace,Menlo,Consolas,monospace}
+.showcase-panel h4{font-size:18px;margin:0 0 10px}
+.showcase-panel p,.showcase-panel li{color:var(--muted);font-size:14px}
+.showcase-panel p{margin:0 0 12px}
+.showcase-panel ul{margin:0;padding-left:18px}
+.showcase-panel li+li{margin-top:7px}
+
+.workflow,.rag-flow,.system-flow{display:grid;align-items:center;gap:8px;margin-top:14px}
+.workflow{grid-template-columns:repeat(6,1fr)}
+.flow-node{position:relative;min-height:72px;display:grid;place-items:center;text-align:center;padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:12.5px;font-weight:500}
+.flow-node:not(:last-child)::after{content:"→";position:absolute;right:-12px;z-index:2;color:var(--accent);font-size:16px}
+.rag-flow{grid-template-columns:repeat(8,1fr)}
+.rag-flow .flow-node{min-height:82px;font-size:11.5px}
+.rag-flow .flow-node:not(:last-child)::after{right:-11px}
+.rag-flow .flow-node:nth-child(n+2){position:relative}
+
+.system-flow{grid-template-columns:1.2fr .9fr 1fr}
+.system-column{display:grid;gap:8px}
+.system-node{min-height:48px;display:grid;place-items:center;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);text-align:center;font-size:13.5px}
+.system-node.primary{border-left:4px solid var(--accent)}
+.system-connector{display:grid;place-items:center;color:var(--accent);font-size:24px}
+.system-bottom{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
+
+.knowledge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.knowledge-card{padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.knowledge-card b{display:block;margin-bottom:7px;font-size:14.5px}
+.knowledge-card span{color:var(--muted);font-size:13px}
+
+.security-grid,.testing-grid,.learning-grid{display:grid;gap:12px}
+.security-grid{grid-template-columns:1.15fr .85fr}
+.security-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.security-item{padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.security-item b{display:block;font-size:14px;margin-bottom:5px}
+.security-item span{color:var(--muted);font-size:13px}
+.security-note{border-left:4px solid var(--sun)}
+
+.file-tree{margin:0;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--deep);color:var(--deep-ink);overflow-x:auto;font:13.5px/1.7 ui-monospace,Menlo,Consolas,monospace}
+.testing-grid{grid-template-columns:repeat(2,1fr)}
+.test-item{padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.test-item b{display:block;margin-bottom:6px;font-size:14.5px}
+.test-item p{margin:0;color:var(--muted);font-size:13.5px}
+.evidence-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.evidence-card{margin:0;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.evidence-card img{display:block;width:100%;height:180px;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
+.evidence-card figcaption{padding:11px 12px;color:var(--muted);font-size:12.5px}
+.learning-grid{grid-template-columns:repeat(3,1fr)}
+.learning-item{padding:16px;border-top:3px solid var(--accent);border-radius:10px;background:var(--bg)}
+.learning-item b{display:block;margin-bottom:7px}
+.learning-item span{color:var(--muted);font-size:13.5px}
+.learning-item p{margin:0;color:var(--muted);font-size:13.5px}
 .tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
 .tags span{padding:8px 16px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:500;font-size:15px}
 .sub{color:var(--muted);font-size:15px;margin:22px 0 0}
@@ -115,12 +198,35 @@ section>.wrap>h2::after{content:"";display:block;width:56px;height:4px;border-ra
 footer{padding:36px 0 48px;color:var(--muted);font-size:14.5px;border-top:1px solid var(--line);text-align:center}
 
 @media (max-width:860px){.toolkit{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){
+.ai-project{grid-column:auto}
+.ai-project-header,.dialog-overview{grid-template-columns:1fr}
+.module-grid,.learning-grid{grid-template-columns:1fr}
+.rag-flow{grid-template-columns:repeat(4,1fr)}
+.system-flow{grid-template-columns:1fr}
+.system-connector{height:22px}
+.system-bottom{grid-template-columns:repeat(2,1fr)}
+.knowledge-grid,.evidence-grid{grid-template-columns:1fr}
+.security-grid{grid-template-columns:1fr}
+.evidence-card img{height:auto;max-height:260px}
+}
 @media (max-width:760px){
 .photo{order:-1;max-width:240px}
 .hero,.about{grid-template-columns:1fr}
 .hero{padding:32px 0 56px;gap:32px}
 nav{gap:14px}.topbar{gap:12px;flex-wrap:wrap}
 .stats{margin-bottom:56px}.stats div{padding:18px 8px}.stats b{font-size:28px}.stats span{font-size:13px}}
+@media (max-width:620px){
+.dialog-head{padding:18px}
+.dialog-body{padding:18px}
+.technical-facts,.workflow,.security-list,.testing-grid{grid-template-columns:1fr}
+.workflow{gap:24px}
+.flow-node:not(:last-child)::after{right:50%;bottom:-24px;transform:rotate(90deg)}
+.rag-flow{grid-template-columns:repeat(2,1fr);gap:16px}
+.rag-flow .flow-node:not(:last-child)::after{display:none}
+.system-bottom{grid-template-columns:1fr}
+.showcase-heading{align-items:start;flex-direction:column}
+}
 @media (max-width:420px){.toolkit{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero>*{animation:none}.btn,.card{transition:none}}
 </style>
@@ -225,26 +331,32 @@ nav{gap:14px}.topbar{gap:12px;flex-wrap:wrap}
   <div class="cards">
     <div class="card ai-project">
       <div class="ai-project-visual" aria-label="AI claim verification illustration"><span class="ai-project-icon" aria-hidden="true">AI</span></div>
-      <h3>AI Fake News Hub</h3>
-      <p class="project-category">AI Development | API Integration | RAG | AI Security</p>
-      <p>AI-powered web application for analyzing news claims and using Google Gemini API with Retrieval-Augmented Generation (RAG) to support knowledge-based information verification.</p>
+      <div class="ai-project-header">
+        <div>
+          <h3>AI Fake News Hub</h3>
+          <p class="project-category">AI-Powered News Analysis &amp; RAG Knowledge Assistant</p>
+        </div>
+        <span class="project-status">Technical Showcase</span>
+      </div>
+      <p>AI-powered web application for exploring news claim analysis, misinformation awareness, and knowledge-based information verification through Google Gemini API and Retrieval-Augmented Generation.</p>
       <div class="project-contributions">
         <div class="project-contribution">
-          <h4>AI API Integration</h4>
-          <ul><li>Integrated Google Gemini API and news claim analysis.</li><li>Built Node.js and Express.js endpoints with input validation and response handling.</li></ul>
+          <h4>01 · AI API Integration</h4>
+          <ul><li>Gemini <code>gemini-3.5-flash-lite</code> news analysis.</li><li>Express <code>/classify</code> endpoint with 10-character validation.</li></ul>
         </div>
         <div class="project-contribution">
-          <h4>RAG Implementation</h4>
-          <ul><li>Built document loading, text chunking and Gemini Embedding pipelines.</li><li>Used vector embeddings and cosine similarity retrieval to show relevant sources with answers.</li></ul>
+          <h4>02 · RAG Implementation</h4>
+          <ul><li>Flask retrieval pipeline with Gemini Embeddings.</li><li>3072-dimensional vectors and Top-2 cosine retrieval.</li></ul>
         </div>
         <div class="project-contribution">
-          <h4>AI Security &amp; Responsible Use</h4>
-          <ul><li>Explored misinformation, privacy and secure API key management.</li><li>Focused on reliable, context-based responses and source attribution.</li></ul>
+          <h4>03 · AI Security &amp; Responsible Use</h4>
+          <ul><li>Input, privacy, API-key and source-verification awareness.</li><li>Security findings distinguished from suggested improvements.</li></ul>
         </div>
       </div>
       <div class="project-tech" aria-label="Technology stack">
         <span>Python</span><span>JavaScript</span><span>Node.js</span><span>Express.js</span><span>Flask</span><span>Gemini API</span><span>RAG</span><span>Vector Embeddings</span><span>HTML</span><span>CSS</span><span>REST API</span>
       </div>
+      <div class="project-action"><button class="btn primary" type="button" id="open-ai-showcase">Explore technical showcase</button></div>
     </div>
     <div class="card"><h3>Website QA &amp; Security Testing</h3><p>Finding bugs and vulnerabilities in a live website using eight industry tools.</p>
       <ul><li>API, browser, load and unit tests</li><li>Web, injection and network scans</li></ul></div>
@@ -285,6 +397,193 @@ nav{gap:14px}.topbar{gap:12px;flex-wrap:wrap}
   </div>
 </div></section>
 
+<dialog class="ai-dialog" id="ai-project-dialog" aria-labelledby="ai-dialog-title">
+  <div class="dialog-shell">
+    <header class="dialog-head">
+      <div>
+        <p class="dialog-kicker">Technical project showcase · 01</p>
+        <h2 id="ai-dialog-title">AI Fake News Hub</h2>
+      </div>
+      <button class="dialog-close" type="button" aria-label="Close technical showcase">×</button>
+    </header>
+    <div class="dialog-body">
+      <div class="dialog-overview">
+        <div class="dialog-lead">
+          <p>AI Fake News Hub is a hands-on web application for exploring news claim analysis, misinformation awareness, and knowledge-based information verification. It combines a Google Gemini-powered news analyzer with a Retrieval-Augmented Generation (RAG) knowledge assistant that answers using retrieved documents and shows its sources.</p>
+        </div>
+        <div class="technical-facts">
+          <div><b>Analyzer model</b><span>gemini-3.5-flash-lite</span></div>
+          <div><b>Embedding model</b><span>gemini-embedding-001</span></div>
+          <div><b>Express</b><span>Port 3000</span></div>
+          <div><b>Flask RAG</b><span>Port 5001</span></div>
+        </div>
+      </div>
+
+      <div class="showcase-heading">
+        <h3>Three implementation modules</h3>
+        <p>Actual code and local development implementation</p>
+      </div>
+      <div class="module-grid">
+        <article class="showcase-panel">
+          <span class="module-number">01</span>
+          <h4>AI News Analyzer</h4>
+          <p>Node.js and Express.js backend integration with Google Gemini for preliminary claim analysis.</p>
+          <ul>
+            <li><code>POST /classify</code> receives the user claim.</li>
+            <li>Input must be a string with at least 10 characters.</li>
+            <li>The backend sends a structured prompt to Gemini.</li>
+            <li>The frontend displays the AI response with guidance to verify sources.</li>
+          </ul>
+        </article>
+        <article class="showcase-panel">
+          <span class="module-number">02</span>
+          <h4>RAG Knowledge Assistant</h4>
+          <p>A Python and Flask pipeline retrieves context from a curated knowledge base before generating an answer.</p>
+          <ul>
+            <li><code>loader.py</code> loads three documents and creates chunks.</li>
+            <li><code>gemini-embedding-001</code> generates 3072-dimensional vectors.</li>
+            <li>Cosine similarity retrieves the Top-2 relevant chunks.</li>
+            <li><code>POST /ask</code> returns an answer and source list.</li>
+          </ul>
+        </article>
+        <article class="showcase-panel">
+          <span class="module-number">03</span>
+          <h4>AI Security &amp; Responsible Use</h4>
+          <p>Security awareness around misinformation, data privacy, API handling and responsible interpretation of AI output.</p>
+          <ul>
+            <li>Input validation and API key environment variables.</li>
+            <li>Misinformation, disinformation and source verification.</li>
+            <li>Recognition of AI hallucination and response limitations.</li>
+            <li>Security concepts kept separate from implemented protections.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="showcase-heading"><h3>AI News Analyzer workflow</h3></div>
+      <div class="workflow" aria-label="AI news analyzer workflow">
+        <div class="flow-node">User Claim</div>
+        <div class="flow-node">Express.js Backend</div>
+        <div class="flow-node">10-Character Validation</div>
+        <div class="flow-node">Gemini API</div>
+        <div class="flow-node">AI Response</div>
+        <div class="flow-node">Frontend Display</div>
+      </div>
+
+      <div class="showcase-heading">
+        <h3>RAG pipeline</h3>
+        <p>Answers are generated from retrieved knowledge documents, not as an autonomous fact-check.</p>
+      </div>
+      <div class="rag-flow" aria-label="Retrieval augmented generation pipeline">
+        <div class="flow-node">Knowledge Documents</div>
+        <div class="flow-node">Document Loading</div>
+        <div class="flow-node">Text Chunking</div>
+        <div class="flow-node">Gemini Embedding API</div>
+        <div class="flow-node">3072-Dimensional Vectors</div>
+        <div class="flow-node">Cosine Similarity Search</div>
+        <div class="flow-node">Top-2 Retrieval</div>
+        <div class="flow-node">Answer + Sources</div>
+      </div>
+
+      <div class="showcase-heading"><h3>Curated knowledge base</h3></div>
+      <div class="knowledge-grid">
+        <article class="knowledge-card"><b>Understanding Misinformation and Disinformation</b><span>UNESCO · Journalism, Fake News &amp; Disinformation (2018)</span></article>
+        <article class="knowledge-card"><b>How to Verify Health Information Online</b><span>World Health Organization</span></article>
+        <article class="knowledge-card"><b>Tracing Claims to Their Original Sources</b><span>UK Parliament House of Commons Library</span></article>
+      </div>
+
+      <div class="showcase-heading">
+        <h3>System architecture</h3>
+        <p>Frontend → Express bridge → Gemini or Flask RAG service</p>
+      </div>
+      <div class="system-flow" aria-label="AI Fake News Hub system architecture">
+        <div class="system-column">
+          <div class="system-node primary">Frontend Interface</div>
+          <div class="system-node">HTML · CSS · JavaScript</div>
+        </div>
+        <div class="system-connector" aria-hidden="true">→</div>
+        <div class="system-column">
+          <div class="system-node primary">Node.js + Express.js</div>
+          <div class="system-node"><code>/classify</code> · <code>/rag-ask</code></div>
+        </div>
+      </div>
+      <div class="system-bottom">
+        <div class="system-node">Google Gemini API</div>
+        <div class="system-node">Python Flask Backend</div>
+        <div class="system-node">Document Loader</div>
+        <div class="system-node">Embedding + Retrieval</div>
+        <div class="system-node">Answer + Sources</div>
+      </div>
+
+      <div class="showcase-heading"><h3>Actual project structure</h3></div>
+      <pre class="file-tree">AI-Fake-News-Hub/
+├── server.js
+├── package.json
+├── public/
+└── rag_backend/
+    ├── app.py
+    ├── loader.py
+    ├── embeddings.py
+    ├── retrieval.py
+    ├── generator.py
+    ├── knowledge_base/
+    │   └── documents.json
+    └── .env  ← API key excluded; contents not shown</pre>
+
+      <div class="showcase-heading">
+        <h3>Security review &amp; responsible use</h3>
+        <p>Studied concepts, implemented safeguards and areas identified for improvement</p>
+      </div>
+      <div class="security-grid">
+        <div class="security-list">
+          <div class="security-item"><b>Studied</b><span>AI security fundamentals, misinformation, privacy and AI-generated content risks.</span></div>
+          <div class="security-item"><b>Reviewed</b><span>CORS configuration, Flask debug mode, API-key exposure and user input handling.</span></div>
+          <div class="security-item"><b>Implemented</b><span>Minimum claim validation, empty RAG question validation and environment-variable API key loading.</span></div>
+          <div class="security-item"><b>Future improvements</b><span>Consider rate limiting, production debug configuration and broader origin restrictions.</span></div>
+        </div>
+        <div class="security-item security-note"><b>Responsible-use boundary</b><span>AI-generated analysis is preliminary and contextual. It should not be treated as verified truth, and original sources should be checked independently.</span></div>
+      </div>
+
+      <div class="showcase-heading">
+        <h3>Testing &amp; debugging experience</h3>
+        <p>Direct development activities recorded through API requests and local interface testing</p>
+      </div>
+      <div class="testing-grid">
+        <article class="test-item"><b>Flask API and POST testing</b><p>Tested <code>/ask</code> requests with JSON questions and tested empty-question validation.</p></article>
+        <article class="test-item"><b>HTTP method validation</b><p>Verified relevant GET and POST behavior for the RAG and health endpoints.</p></article>
+        <article class="test-item"><b>RAG response testing</b><p>Checked answer generation, source attribution and the response returned by the Flask service.</p></article>
+        <article class="test-item"><b>Cross-service debugging</b><p>Tested communication between Express on port 3000 and Flask on port 5001 through <code>/rag-ask</code>.</p></article>
+        <article class="test-item"><b>Source retrieval testing</b><p>Verified Top-2 document retrieval and comparison of retrieved content and source metadata.</p></article>
+        <article class="test-item"><b>Backend error handling</b><p>Practised API debugging and handling unavailable RAG services or failed AI responses.</p></article>
+      </div>
+      <div class="evidence-grid">
+        <figure class="evidence-card"><img src="assets/ai-fake-news-hub/rag-ui.png" alt="RAG knowledge assistant interface showing a question and sourced answer"><figcaption>RAG interface with answer and source display</figcaption></figure>
+        <figure class="evidence-card"><img src="assets/ai-fake-news-hub/rag-api-test.png" alt="Terminal test of the RAG ask POST API endpoint"><figcaption>POST request testing against <code>/ask</code></figcaption></figure>
+        <figure class="evidence-card"><img src="assets/ai-fake-news-hub/document-retrieval.png" alt="Terminal output from cosine similarity document retrieval"><figcaption>Top-2 cosine-similarity retrieval</figcaption></figure>
+      </div>
+
+      <div class="showcase-heading"><h3>Challenges &amp; learning outcomes</h3></div>
+      <div class="learning-grid">
+        <article class="learning-item"><b>Gemini integration</b><span>Learned to work with model APIs, structured prompts and returned response handling.</span></article>
+        <article class="learning-item"><b>Multi-service architecture</b><span>Connected JavaScript and Python services and handled communication errors between them.</span></article>
+        <article class="learning-item"><b>Vector retrieval</b><span>Practised document chunking, embedding generation and cosine-similarity matching.</span></article>
+        <article class="learning-item"><b>RAG pipeline design</b><span>Built the flow from curated context to answer generation and source attribution.</span></article>
+        <article class="learning-item"><b>Responsible AI</b><span>Recognized the importance of limits, source verification and not overstating AI certainty.</span></article>
+        <article class="learning-item"><b>API debugging</b><p>Improved validation and error-handling skills across Flask and Express endpoints.</p></article>
+      </div>
+    </div>
+  </div>
+</dialog>
+
 <footer><div class="wrap">© 2026 Babu Marma · Rangpur, Bangladesh</div></footer>
+<script>
+const aiShowcaseButton=document.getElementById("open-ai-showcase");
+const aiDialog=document.getElementById("ai-project-dialog");
+const aiDialogClose=aiDialog.querySelector(".dialog-close");
+aiShowcaseButton.addEventListener("click",()=>aiDialog.showModal());
+aiDialogClose.addEventListener("click",()=>aiDialog.close());
+aiDialog.addEventListener("click",(event)=>{
+  if(event.target===aiDialog) aiDialog.close();
+});
+</script>
 </body>
 </html>
