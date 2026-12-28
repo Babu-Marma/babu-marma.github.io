@@ -70,6 +70,18 @@ section>.wrap>h2::after{content:"";display:block;width:56px;height:4px;border-ra
 .card p{margin:0;color:var(--muted);font-size:15.5px}
 .card ul{margin:12px 0 0;padding-left:18px;color:var(--muted);font-size:15.5px}
 .card a{color:var(--accent);font-weight:500}
+.ai-project-visual{height:120px;display:grid;place-items:center;margin:-24px -24px 20px;border-bottom:1px solid var(--line);border-radius:16px 16px 0 0;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 12%,var(--surface)),var(--surface));overflow:hidden;position:relative}
+.ai-project-visual::before,.ai-project-visual::after{content:"";position:absolute;border:1px solid color-mix(in srgb,var(--accent) 38%,transparent);border-radius:50%}
+.ai-project-visual::before{width:150px;height:150px}
+.ai-project-visual::after{width:76px;height:76px;background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.ai-project-icon{position:relative;z-index:1;width:44px;height:44px;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--accent) 48%,transparent);border-radius:12px;background:var(--surface);color:var(--accent);box-shadow:0 10px 24px color-mix(in srgb,var(--ink) 12%,transparent);font:800 18px "Bricolage Grotesque",sans-serif}
+.project-category{margin:-2px 0 10px!important;color:var(--accent)!important;font-size:13.5px!important;font-weight:500;letter-spacing:.02em}
+.project-contributions{display:grid;gap:12px;margin-top:16px}
+.project-contribution{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--surface) 75%,var(--bg))}
+.project-contribution h4{font-size:15.5px;margin:0 0 5px}
+.project-contribution ul{margin:0;padding-left:16px;font-size:13.5px}
+.project-tech{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.project-tech span{padding:5px 9px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--muted);font-size:12.5px}
 .tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
 .tags span{padding:8px 16px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:500;font-size:15px}
 .sub{color:var(--muted);font-size:15px;margin:22px 0 0}
@@ -211,8 +223,29 @@ nav{gap:14px}.topbar{gap:12px;flex-wrap:wrap}
 <section id="projects"><div class="wrap">
   <h2>Projects</h2>
   <div class="cards">
-    <div class="card"><h3>AI Fake News Hub</h3><p>Internship project on checking AI output and spotting AI-generated fake news.</p>
-      <ul><li>AI output verification</li><li>AI plus human fact-checking</li><li>AI classification with human review</li></ul></div>
+    <div class="card ai-project">
+      <div class="ai-project-visual" aria-label="AI claim verification illustration"><span class="ai-project-icon" aria-hidden="true">AI</span></div>
+      <h3>AI Fake News Hub</h3>
+      <p class="project-category">AI Development | API Integration | RAG | AI Security</p>
+      <p>AI-powered web application for analyzing news claims and using Google Gemini API with Retrieval-Augmented Generation (RAG) to support knowledge-based information verification.</p>
+      <div class="project-contributions">
+        <div class="project-contribution">
+          <h4>AI API Integration</h4>
+          <ul><li>Integrated Google Gemini API and news claim analysis.</li><li>Built Node.js and Express.js endpoints with input validation and response handling.</li></ul>
+        </div>
+        <div class="project-contribution">
+          <h4>RAG Implementation</h4>
+          <ul><li>Built document loading, text chunking and Gemini Embedding pipelines.</li><li>Used vector embeddings and cosine similarity retrieval to show relevant sources with answers.</li></ul>
+        </div>
+        <div class="project-contribution">
+          <h4>AI Security &amp; Responsible Use</h4>
+          <ul><li>Explored misinformation, privacy and secure API key management.</li><li>Focused on reliable, context-based responses and source attribution.</li></ul>
+        </div>
+      </div>
+      <div class="project-tech" aria-label="Technology stack">
+        <span>Python</span><span>JavaScript</span><span>Node.js</span><span>Express.js</span><span>Flask</span><span>Gemini API</span><span>RAG</span><span>Vector Embeddings</span><span>HTML</span><span>CSS</span><span>REST API</span>
+      </div>
+    </div>
     <div class="card"><h3>Website QA &amp; Security Testing</h3><p>Finding bugs and vulnerabilities in a live website using eight industry tools.</p>
       <ul><li>API, browser, load and unit tests</li><li>Web, injection and network scans</li></ul></div>
     <div class="card"><h3>Student Marks Management System</h3><p>An academic project in C to manage student information and marks.</p>
