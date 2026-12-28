@@ -19,7 +19,7 @@
     .portrait-frame{width:100%;max-width:340px}
     .portrait-frame::before{inset:24px -18px -18px 24px;background:var(--accent-2);opacity:1;border-radius:999px 999px 16px 16px}
     .portrait-frame::after,.code-chip{display:none}
-    .portrait-frame img{border-radius:999px 999px 16px 16px}
+    .portrait-frame img{height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center top;border-radius:999px 999px 16px 16px}
     .stats{background:var(--deep);border:0;border-radius:16px;margin-bottom:56px}
     .stat{text-align:left;padding:28px}
     .stat strong{color:#ffc247;font-size:40px}
